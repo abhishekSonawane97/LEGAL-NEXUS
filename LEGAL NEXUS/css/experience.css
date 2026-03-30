@@ -1,0 +1,122 @@
+/* ============================================
+   LEGAL NEXUS — Experience Page Premium v2.0
+   ============================================ */
+
+/* ===== HERO ===== */
+.experience-hero {
+  padding: calc(var(--navbar-height) + var(--space-4xl)) 0 var(--space-3xl);
+  background: linear-gradient(160deg,
+    rgba(10, 10, 10, 0.96) 0%,
+    rgba(17, 17, 17, 0.9) 50%,
+    rgba(26, 26, 26, 0.85) 100%),
+    url('../images/about-office.png') center/cover no-repeat;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.experience-hero::before {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 500px;
+  background: radial-gradient(ellipse, var(--clr-accent-glow) 0%, transparent 70%);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.experience-hero__content h1 {
+  font-size: var(--fs-display-sm);
+  color: var(--clr-white);
+  margin-bottom: var(--space-md);
+}
+
+.experience-hero__content p {
+  font-size: var(--fs-body-lg);
+  color: var(--clr-text-on-dark);
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+}
+
+
+/* ===== APPROACH STEPS ===== */
+.approach-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  position: relative;
+}
+
+/* Connecting line */
+.approach-steps::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: calc(12.5% + 10px);
+  right: calc(12.5% + 10px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-light), var(--clr-accent));
+  z-index: 0;
+}
+
+.approach-step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  background: var(--clr-cream);
+  padding: 0 var(--space-sm);
+}
+
+.approach-step__number {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--clr-accent-dark), var(--clr-accent));
+  color: var(--clr-white);
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--space-md);
+  box-shadow: var(--shadow-gold);
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.approach-step:hover .approach-step__number {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(201, 161, 74, 0.4);
+}
+
+.approach-step h4 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h4);
+  color: var(--clr-primary);
+  margin-bottom: 0.5rem;
+}
+
+.approach-step p {
+  font-size: var(--fs-small);
+  color: var(--clr-text-light);
+}
+
+@media (max-width: 768px) {
+  .approach-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl) var(--space-lg);
+  }
+
+  .approach-steps::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .approach-steps {
+    grid-template-columns: 1fr;
+  }
+}
